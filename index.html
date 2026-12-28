@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Voki 보키 영어</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="로봇 친구 보키와 영어로 말하는 태블릿용 학습 게임">
+<meta name="theme-color" content="#141b33">
+<meta name="mobile-web-app-capable" content="yes">
+<script>/* 파일 하나라도 못 받으면 단추가 안 눌려요: 한 번만 다시 열어 봐요 */
+addEventListener("error",function(e){var s=e.target&&e.target.src;try{if(s&&/\/js\//.test(s)&&!sessionStorage.vokiRetry){sessionStorage.vokiRetry=1;setTimeout(function(){location.reload()},800)}}catch(x){}},true)</script>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/tablet.css">
+</head>
+<body data-screen="home">
+<div id="deco" aria-hidden="true"></div>
+
+<!-- ===== 홈 ===== -->
+<section class="screen" id="home">
+  <div class="hero">
+    <div class="robotslot" id="homeRobot"></div>
+    <div class="tapcue">👆 로봇을 누르면 자동차로 변신!</div>
+    <span class="stagebadge" id="hStage"></span>
+    <h1 id="hTitle">Voki</h1>
+    <div class="hstats" id="hStats"></div>
+    <button class="powerpill" id="shopBtn">⚡ POWER <b id="hPower">0</b> · 🛠️ 로봇 강화</button>
+    <p class="mute" id="hello" style="margin:2px 0 0"></p>
+  </div>
+  <div class="card homebots" id="homeBots"><h3 style="margin:0">🤖 내 로봇</h3><div class="hbrow" id="hbRow"></div></div>
+  <div class="profbar" id="profBar" hidden></div>
+  <div class="warnbox" id="warn" hidden></div>
+  <button class="btn bigbtn" id="bookBtn" style="background:#3a0ca3;color:#fff">📘 영어책 공부 <small style="font-size:.65em">· Unit 1</small></button>
+  <div class="card">
+    <div class="coinbar"><span>My Coins</span><span class="coinbig">🪙 <b id="hCoins">0</b></span></div>
+    <div class="coinbar mute" style="font-size:16px;margin-top:4px"><span id="hLevel">Level 1</span><span id="hNext"></span></div>
+    <div class="lvbar"><i id="hBar" style="width:0"></i></div>
+    <div class="coinbar mute" style="font-size:16px;margin-top:10px"><span>매일 50코인 모으면 보물상자</span><span id="hToday">Today 0 / 50 🎁</span></div>
+  </div>
+  <button class="btn bigbtn" id="tikiBtn">🏓 티키타카<small>보키랑 주고받는 대화 · 4분</small></button>
+  <button class="btn bigbtn" id="startBtn">⚔️ 악당 물리치기 <small style="font-size:.65em">· 3분</small></button>
+  <button class="btn bigbtn" id="opBtn" style="background:#ef476f;color:#fff">🚨 출동 미션</button>
+  <button class="btn bigbtn" id="pronBtn" style="background:#1f2a44;color:#fff">👄 발음 연습하기 <small style="font-size:.65em">· F V TH</small></button>
+  <div class="card" id="ops" hidden>
+    <h3 style="margin:0">어디로 출동할까?</h3>
+    <div id="opList"></div>
+  </div>
+  <button class="btn blue bigbtn" id="talkBtn">💬 대화 놀이</button>
+  <button class="btn bigbtn" id="storyBtn" style="background:#12b76a;color:#fff">🎧 오늘의 이야기 <small style="font-size:.65em">· 3분 듣기</small></button>
+  <button class="btn bigbtn" id="callBtn" style="background:#1f2a44;color:#fff">📞 전화영어 <small style="font-size:.65em">· 보키와 3분 통화</small></button>
+  <div class="card" id="scenes" hidden>
+    <h3 style="margin:0">어떤 대화를 할까?</h3>
+    <div id="sceneList"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin:0">🤖 Robot Friends</h3>
+    <p class="mute" style="margin:2px 0 0" id="hCharNext"></p>
+    <div class="chars" id="hChars"></div>
+    <h3 style="margin:14px 0 0">🗺️ Places</h3>
+    <p class="mute" style="margin:2px 0 0">코인이 쌓이면 배경이 바뀌어요.</p>
+    <div class="bgs" id="hBgs"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin:0"><span class="sico"></span> Today's Stamp</h3>
+    <div class="coinbar mute" style="font-size:16px;margin-top:4px"><span id="hMin">Today 0 / 5 min</span><span id="hStreak">0 days</span></div>
+    <div class="stampbar"><i id="hStampBar" style="width:0"></i></div>
+    <p class="mute" style="margin:6px 0 0">매일 5분 연습하면 도장 쾅! 도장이 이어지면 로봇이 업그레이드돼요. 30일 연속이면 대장 로봇!</p>
+    <div class="cal" id="hCal"></div>
+    <div class="stages" id="hStages"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin:0 0 6px">My Medals</h3>
+    <div class="stickers" id="hStickers"></div>
+    <p class="mute" style="margin:6px 0 0">레벨이 오를 때마다 새 메달! Bronze → Silver → Gold → Platinum → Diamond → Legend</p>
+  </div>
+
+  <!-- 부모님 메뉴: 아이 눈에 안 띄게, 아래 ⚙️를 길게(1초) 누르면 열려요 -->
+  <button class="btn ghost small" id="gear" aria-label="설정">⚙️</button>
+  <div class="card" id="pinBox" hidden style="text-align:center">
+    <h3 style="margin:0 0 6px" id="pinT">🔒 설정 비밀번호</h3>
+    <p class="mute" id="pinD" style="margin:0 0 8px;font-size:14px"></p>
+    <input id="pinIn" type="password" inputmode="numeric" autocomplete="off" maxlength="12" style="font-size:24px;text-align:center;letter-spacing:6px;width:70%;padding:10px;border-radius:12px;border:2px solid var(--line)">
+    <p id="pinMsg" style="margin:8px 0 0;font-size:14px;color:var(--warn);min-height:18px"></p>
+    <div style="display:flex;gap:8px;justify-content:center;margin-top:6px"><button class="btn ghost small" id="pinNo">닫기</button><button class="btn blue small" id="pinOk">확인</button></div>
+    <button class="btn ghost small" id="pinLost" style="margin-top:8px;font-size:13px;box-shadow:none">비밀번호를 잊었어요</button>
+  </div>
+  <p id="diag" style="text-align:center;font-size:11px;color:#9aa3b2;margin:0 0 6px;word-break:break-all"></p>
+
+  <div id="parentArea" hidden>
+  <div style="text-align:right;margin:0 0 6px"><button class="btn ghost small" id="pinChange" style="font-size:13px">🔑 설정 비밀번호 바꾸기</button></div>
+  <details class="card" id="boardParent" open>
+    <summary>🏅 도장판 선물 정하기</summary>
+    <p class="mute" id="bdInfo" style="margin:4px 0"></p>
+    <label for="bdGift">도장 10개를 모으면 받을 선물</label>
+    <input type="text" id="bdGift" maxlength="40" placeholder="예: 새 보드게임, 좋아하는 간식">
+    <div class="row" style="margin-top:8px"><button class="btn blue small" id="bdSave">저장</button><button class="btn small" id="bdGiven" hidden>🎁 선물 줬어요 · 새 도장판</button><span class="mute" id="bdMsg"></span></div>
+  </details>
+  <details class="card" id="logCard" open>
+    <summary>📝 테스트 기록 보내기</summary>
+    <label class="ptest"><input type="checkbox" id="pTest"> 🧪 부모 테스트 모드 (코인·학습기록 저장 안 함)</label>
+    <p class="mute">아이가 말한 내용과 음성 인식 결과가 모두 기록돼요. <b>공유하기</b>로 카카오톡 등에 보내거나 <b>복사</b>해서 Claude 대화창에 붙여 넣어 주세요.</p>
+    <div class="row">
+      <button class="btn blue small" id="logShare">📤 공유하기</button>
+      <button class="btn ghost small" id="logCopy">📋 복사</button>
+      <button class="btn ghost small" id="logClear">지우기</button>
+    </div>
+    <p class="mute" id="logState" style="margin:6px 0 0"></p>
+    <div class="logbox" id="logBox"></div>
+  </details>
+  <details class="card" id="acct" open>
+    <summary>👥 계정 (아이별 기록)</summary>
+    <p class="mute" style="margin:4px 0">아이마다 코인·메달·기록이 따로 쌓여요. 아이가 한 명이면 그대로 두면 돼요.</p>
+    <div id="acList"></div>
+    <div class="row" style="margin-top:8px"><input type="text" id="acName" placeholder="새 아이 이름 (예: Mina)" style="flex:1"><button class="btn blue small" id="acAdd">+ 추가</button></div>
+    <h3 style="margin:16px 0 4px">☁️ 아빠 폰 · 엄마 폰 기록 합치기</h3>
+    <p class="mute" id="acSync" style="margin:0 0 6px"></p>
+    <label for="acTok">GitHub 열쇠(토큰) · 콘텐츠 만들기와 같은 열쇠</label>
+    <input type="password" id="acTok" autocomplete="off" placeholder="github_pat_...">
+    <label for="acRepo">기록 저장소 (비공개)</label>
+    <input type="text" id="acRepo" placeholder="cometrojan/voki-data">
+    <div class="row" style="margin-top:8px"><button class="btn blue small" id="acSyncBtn">☁️ 지금 동기화</button></div>
+    <p class="mute" style="margin:8px 0 0;font-size:14px">처음 한 번만: ① github.com/new 에서 이름 <b>voki-data</b>, <b>Private</b>로 저장소를 만들어요. ② github.com/settings/personal-access-tokens 에서 쓰고 있는 열쇠를 눌러 <b>Repository access</b>에 voki-data를 추가해요(Contents: Read and write). ③ 두 폰에서 위 열쇠 칸에 열쇠를 넣고 '지금 동기화'를 눌러요. 그다음부터는 앱을 켜고 끌 때 자동으로 합쳐져요. 기록은 공개 저장소에 절대 올라가지 않아요.</p>
+  </details>
+
+  <details class="card" id="maker">
+    <summary>✏️ 콘텐츠 만들기 (부모님)</summary>
+    <p class="mute" style="margin:4px 0">여기서 만든 문제는 저장하면 클라우드에 올라가서, 이 앱이 깔린 모든 폰에 다음에 켤 때 나와요. 보스 배틀에 섞여 나오고, 대화 놀이의 <b>⭐ Family Questions</b>에도 모여요.</p>
+    <div id="mkList"></div>
+    <h3 style="margin:14px 0 4px" id="mkFormT">새 문제 만들기</h3>
+    <label for="mkType">종류</label>
+    <select id="mkType" style="width:100%;font-size:17px;padding:8px;border-radius:12px;border:2px solid var(--line)">
+      <option value="qa">질문에 대답하기 (로봇이 영어로 묻고 아이가 대답)</option>
+      <option value="say">상황 보고 말하기 (한국어 상황을 보고 영어로 말하기)</option>
+    </select>
+    <label for="mkQ" id="mkQL">로봇의 질문 (영어)</label>
+    <input type="text" id="mkQ" placeholder="What color do you like?">
+    <label for="mkQko" id="mkQkoL">질문 뜻 (한국어)</label>
+    <input type="text" id="mkQko" placeholder="무슨 색을 좋아해?">
+    <label for="mkA">아이가 말할 정답 (영어)</label>
+    <input type="text" id="mkA" placeholder="I like blue.">
+    <label for="mkAko">정답 뜻 (한국어)</label>
+    <input type="text" id="mkAko" placeholder="저는 파란색을 좋아해요.">
+    <label for="mkAlso">다른 정답도 인정 (영어, 여러 개면 / 로 나눠요, 없으면 비워요)</label>
+    <input type="text" id="mkAlso" placeholder="Blue. / My favorite color is blue.">
+    <label for="mkPic">그림 (이모지 1~2개, 없어도 돼요)</label>
+    <input type="text" id="mkPic" placeholder="🎨">
+    <div class="row" style="margin-top:10px;flex-wrap:wrap">
+      <button class="btn ghost small" id="mkHear">🔊 미리 듣기</button>
+      <button class="btn blue small" id="mkSave">💾 저장하고 올리기</button>
+      <button class="btn ghost small" id="mkCancel" hidden>새로 만들기로</button>
+    </div>
+    <p class="mute" id="mkState" style="margin:6px 0 0"></p>
+    <details style="margin-top:14px">
+      <summary style="font-size:17px">🔑 GitHub 연결 (처음 한 번만)</summary>
+      <p class="mute" style="margin:6px 0">올리려면 GitHub 열쇠(토큰)가 필요해요. 이 기기에만 저장되고 다른 곳에는 안 보내요. 만드는 방법은 Claude가 보낸 안내를 봐 주세요.</p>
+      <input type="password" id="ghTok" autocomplete="off" placeholder="github_pat_로 시작하는 열쇠">
+      <div class="row" style="margin-top:6px"><button class="btn blue small" id="ghSave">저장하고 연결 확인</button><button class="btn ghost small" id="ghDel">열쇠 지우기</button></div>
+      <p class="mute" id="ghState" style="margin:6px 0 0"></p>
+    </details>
+  </details>
+
+  <details class="card" id="callSet">
+    <summary>📞 전화 영어 (Claude)</summary>
+    <p class="mute" style="margin:4px 0">보키와 자유롭게 영어로 통화하려면 Claude API 키가 필요해요. 키는 이 기기에만 저장되고 저장소에는 올라가지 않아요. 아이가 한 말을 <b>글자로 바꾼 문장</b>과 대화 기록이 Anthropic(Claude)으로 보내져요. 목소리 녹음은 보내지 않아요.</p>
+    <label for="ckKey">Claude API 키</label>
+    <input type="password" id="ckKey" autocomplete="off" placeholder="sk-ant-...">
+    <label for="ckModel">모델</label>
+    <select id="ckModel" style="width:100%;font-size:17px;padding:8px;border-radius:12px;border:2px solid var(--line)">
+      <option value="claude-opus-5-5">Claude Opus 5.5 · 가장 자연스러워요 (기본)</option>
+      <option value="claude-haiku-5-5">Claude Haiku 5.5 · 더 빠르고 훨씬 저렴해요</option>
+    </select>
+    <div class="row" style="margin-top:8px"><button class="btn blue small" id="ckSave">저장</button><span class="mute" id="ckState"></span></div>
+    <p class="mute" style="margin:8px 0 0;font-size:14px">키 만들기: ① platform.claude.com 에 가입·로그인 ② Billing에서 크레딧 충전(예: $5) ③ API Keys → Create Key → 복사해서 위에 붙여 넣기. 한 번 통화(3분)에 Opus 약 100~200원, Haiku 약 10원 정도예요.</p>
+  </details>
+
+  <details class="card" id="voiceCard" open>
+    <summary>🎙️ 목소리 고르기</summary>
+    <p class="mute" id="vHint" style="margin:4px 0 6px"></p>
+    <div class="vgrid" id="vList"></div>
+  </details>
+
+  <details class="card" id="settings">
+    <summary>⚙️ 설정</summary>
+    <label for="sName">아이 영어 이름 (모범 답에 들어가요)</label>
+    <input type="text" id="sName" placeholder="예: Alex">
+    <label for="sAge">아이 나이</label>
+    <input type="number" id="sAge" min="3" max="15" placeholder="8">
+    <label for="sWait">질문 끝나고 듣기 시작까지 (초)</label>
+    <input type="number" id="sWait" min="0" max="5" step="0.5" placeholder="0.5">
+    <label for="sListen">말할 시간: 문장이 안 끝났을 때 최대 몇 초까지 기다릴까요 (3~20초)</label>
+    <input type="number" id="sListen" min="3" max="20" step="1" placeholder="8">
+    <label for="sKey">Azure 음성 키 (따라 말하기 발음 평가용)</label>
+    <input type="password" id="sKey" autocomplete="off" placeholder="비워 두면 크롬 기본 인식으로 대신 채점해요">
+    <label for="sRegion">Azure 지역(region)</label>
+    <input type="text" id="sRegion" placeholder="eastus">
+    <p class="mute">키는 이 기기에만 저장돼요. 따라 말하기 할 때만 Microsoft 서버로 음성과 함께 보내요.</p>
+    <div class="row" style="margin-top:8px">
+      <button class="btn blue small" id="sSave">저장</button>
+      <button class="btn ghost small" id="sTest">🔊 소리 확인</button>
+      <span class="mute" id="sState"></span>
+    </div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn ghost small" id="sReset">기록·코인 모두 지우기</button>
+      <span class="mute" id="sResetMsg"></span>
+    </div>
+    <p class="mute" id="ver"></p>
+  </details>
+  </div>
+</section>
+
+<div id="cut" hidden><video id="introCut" muted playsinline preload="auto"></video><div class="cuttxt">Let's go! 🚀</div><div class="mute">화면을 누르면 건너뛰어요</div></div>
+
+<!-- ===== 게임 ===== -->
+<section class="screen" id="play" hidden>
+  <div class="top">
+    <span class="pill" id="pTime">⏱ 3:00</span>
+    <span class="pill">🪙 <b id="pCoins">0</b></span>
+    <button class="btn ghost small" id="quitBtn" aria-label="그만하기">✕</button>
+  </div>
+  <div class="boss" id="boss" hidden><img id="bossImg" alt=""><div class="bi"><b id="bossName"></b><div class="hp"><i id="bossHp"></i></div></div><span class="hpt" id="bossHpT"></span></div>
+  <div class="trackbox" id="trackBox" hidden><div class="st" id="trackStory"></div><div class="track"><img id="trackCar" alt=""><span class="goal" id="trackGoal"></span></div></div>
+  <div class="stage">
+    <div class="robotslot" id="playRobot"></div>
+    <div class="talkcol">
+    <div class="bubble">
+      <span class="tag" id="mode">질문</span>
+      <div class="pic" id="pic"></div>
+      <div class="q" id="q"></div>
+      <div class="qko" id="qko"></div>
+      <div class="asktag" id="askTag" hidden>🙋 질문이에요! 따라 하지 말고 <b>대답</b>해요</div>
+      <div class="ko" id="ko" hidden></div>
+      <div class="row" style="justify-content:center;margin-top:8px">
+        <button class="btn ghost small" id="listenBtn">🔊 다시 듣기</button>
+        <button class="btn ghost small" id="koBtn">💡 힌트</button>
+      </div>
+    </div>
+    <div class="repn" id="repN"></div>
+    <div class="said" id="said"></div>
+    <div class="saidko" id="saidKo"></div>
+    <div class="fb" id="fb"></div>
+    <div class="stars" id="stars"></div>
+    <div class="listenbar"><button class="mic" id="mic" aria-label="말하기">🎤</button></div>
+    <div class="micl" id="micl"></div>
+    <button class="btn blue small donebtn" id="doneBtn">다 말했어요 ✔</button>
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <button class="btn ghost small" id="helpBtn">🤔 모르겠어요 · I don't know</button>
+      <button class="btn blue small" id="nextBtn" hidden>다음 ▶</button>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 오늘의 이야기 ===== -->
+<section class="screen" id="story" hidden>
+  <div class="top"><span class="pill" id="stPos">1 / 1</span><button class="btn ghost small" id="stBack" aria-label="닫기">✕</button></div>
+  <div class="card" style="text-align:center">
+    <p class="big" id="stTitle" style="margin:0;font-size:26px"></p>
+    <p class="mute" id="stKo" style="margin:2px 0 8px"></p>
+    <div class="lvbar"><i id="stBar" style="width:0"></i></div>
+    <div class="row" style="justify-content:center;margin-top:10px;flex-wrap:wrap">
+      <button class="btn blue" id="stPlay">▶ 처음부터 듣기</button><button class="btn ghost small" id="stRestart">⏮ 처음부터</button>
+    </div>
+    <p class="mute" style="margin:6px 0 0">멈춘 뒤 문장을 누르면 거기서부터 들어요.</p>
+    <p class="mute" id="stHint" style="margin:4px 0 0;color:var(--warn)"></p>
+    <p class="big" id="stDone" style="font-size:20px;color:var(--ok);margin:6px 0 0"></p>
+  </div>
+  <div id="stLines"></div>
+  <div class="card"><h3 style="margin:0 0 6px">다른 이야기</h3><div id="stOther"></div></div>
+</section>
+
+<!-- ===== 교재 (엄마가 만든 Unit 교재를 순서 그대로) ===== -->
+<section class="screen" id="shop" hidden>
+  <div class="shtop"><button class="btn ghost small" id="shBack">← 홈</button><span class="coinbig">🪙 <b id="shWallet">0</b></span></div>
+  <div class="shhero"><div class="robotslot2" id="shRobot"></div><div class="pw">⚡ POWER <b id="shPower">0</b></div><div id="shStats"></div></div>
+  <div class="stabs"><button class="stab" data-t="gear">🛡️ 장비 상점</button><button class="stab" data-t="up">⚡ 능력치 강화</button></div>
+  <div id="shBody"></div>
+</section>
+<!-- ===== 🏓 티키타카 ===== -->
+<div id="tikiHow" class="tkhow"><span><b>👏 맞장구</b>Really? Me too!</span><i>→</i><span><b>➕ 한 줄 더</b>I like pizza.</span><i>→</i><span><b>🏓 되묻기</b>Do you like milk?</span></div>
+<div id="tikiList"></div>
+<section class="screen" id="tiki" hidden>
+  <div class="tkside">
+    <div class="top"><span class="pill" id="tkRound">1 / 3</span><span class="pill">🪙 <b id="tkCoins">0</b></span></div>
+    <div class="robotslot" id="tkRobot"></div>
+    <h2 id="tkTitle"></h2><p id="tkKo"></p>
+    <div class="tkrail" id="tkRail"><span class="tks">👏 맞장구</span><span class="tks">➕ 한 줄 더</span><span class="tks">🏓 되묻기</span></div>
+  </div>
+  <div class="tkmain">
+    <button class="btn ghost small tkback" id="tkBack" aria-label="그만하기">✕</button>
+    <div class="tkchat" id="tkChat"></div>
+    <div id="tkTalk">
+      <p class="tkask" id="tkAsk"></p>
+      <div class="tkopts" id="tkOpts"></div>
+      <div class="tkbar"><span class="tkstate" id="tkState" role="status"></span><button class="btn blue small donebtn" id="tkDone">다 말했어요 ✔</button><button class="btn blue small" id="tkMic" hidden>🎤 말하기</button><button class="btn ghost small" id="tkHint">💡 힌트</button></div>
+    </div>
+    <div id="tkEnd" hidden></div>
+  </div>
+</section>
+<section class="screen" id="hub" hidden>
+  <div class="top"><span class="pill" id="hubT"></span><button class="btn ghost small" id="hubBack" aria-label="닫기">✕</button></div>
+  <div id="hubBody"></div>
+</section>
+<section class="screen" id="pronp" hidden>
+  <div class="top"><span class="pill">👄 발음 연습</span><button class="btn ghost small" id="ppBack" aria-label="닫기">✕</button></div>
+  <div id="ppBody"></div>
+</section>
+<section class="screen" id="book" hidden>
+  <div class="top"><span class="pill" id="bkPill">📘 English Book</span><button class="btn ghost small" id="bkBack" aria-label="닫기">✕</button></div>
+  <div id="bkBody"></div>
+</section>
+
+<!-- ===== 📞 전화 영어 ===== -->
+<section class="screen" id="call" hidden>
+  <div class="callbox">
+    <div class="ctop"><span id="cTime">0:00</span><span>🪙 <b id="cCoins">0</b></span></div>
+    <div class="cava" id="cRing"><div id="cAva" class="robotslot"></div></div>
+    <p class="cname" id="cName">Voki</p>
+    <div id="cNeedKey" hidden><p class="cstate">부모님: ⚙️ 설정의 <b>📞 전화 영어</b> 카드에 Claude API 키를 넣어 주세요.</p>
+      <button class="btn ghost" id="cHome0">처음으로</button></div>
+    <div id="cMain">
+      <p class="cpriv" id="cPriv" hidden>부모님 안내: 아이가 한 말을 글자로 바꾼 문장이 대화를 위해 Anthropic(Claude)으로 보내져요. 목소리 녹음은 보내지 않아요.</p>
+      <p class="cstate" id="clState">연결 중…</p>
+      <p class="csub" id="cSub"></p>
+      <p class="chint" id="cHint" hidden></p>
+      <div class="cbtns"><button class="cb" id="cSubBtn" aria-label="자막">💬<span>자막</span></button><button class="cb end" id="cEnd" aria-label="끊기">📞<span>끊기</span></button><button class="cb" id="cHintBtn" aria-label="힌트">💡<span>힌트</span></button></div>
+      <button class="btn bigbtn" id="cMic" hidden style="background:#12b76a;color:#fff;margin-top:12px">🎤 말하기</button>
+    </div>
+    <div id="cDone" hidden><p class="cstate">📞 통화 끝! Bye-bye!</p><p class="csub" id="cDoneT"></p>
+      <div class="row" style="justify-content:center;gap:8px"><button class="btn blue" id="cAgain">다시 걸기</button><button class="btn ghost" id="cHome">처음으로</button></div></div>
+  </div>
+</section>
+
+<!-- ===== 결과 ===== -->
+<section class="screen" id="result" hidden>
+  <div class="hero"><div class="robotslot" id="resRobot"></div></div>
+  <p class="big" id="rTitle">Done! 🎉</p>
+  <div class="card">
+    <div class="coinbar"><span>Coins this round</span><span class="coinbig">🪙 <b id="rCoins">0</b></span></div>
+    <ul class="list mute" id="rBonus" style="margin:8px 0 0;padding-left:20px"></ul>
+  </div>
+  <div class="card" id="rUnlockCard" hidden>
+    <p class="big" style="font-size:24px" id="rUnlockT"></p>
+    <div class="chars" id="rUnlock" style="grid-template-columns:repeat(2,1fr)"></div>
+  </div>
+  <div class="card">
+    <div id="rStampE" style="text-align:center;margin-top:6px"></div>
+    <p class="big" style="font-size:24px" id="rStampT"></p>
+    <div class="stampbar"><i id="rStampBar" style="width:0"></i></div>
+  </div>
+  <div class="card" id="rGrowCard" hidden>
+    <p class="big" style="font-size:24px">Robot Upgrade!</p>
+    <div class="bounce" id="rGrowE"></div>
+    <p class="big" style="font-size:22px" id="rGrowN"></p>
+  </div>
+  <div class="card" id="rChestCard" hidden>
+    <div class="bounce">🎁</div>
+    <p class="big" style="font-size:24px">50 coins today! Treasure chest +10🪙</p>
+  </div>
+  <div class="card" id="rStickerCard" hidden>
+    <p class="big" style="font-size:24px">Level Up! New medal 🏅</p>
+    <div class="stickers" id="rStickers" style="justify-content:center;font-size:56px"></div>
+  </div>
+  <div class="card">
+    <h3 style="margin:0">✅ I said it!</h3>
+    <ul class="list" id="rKnown"></ul>
+    <h3 style="margin:10px 0 0">🔁 I practiced</h3>
+    <ul class="list" id="rPractice"></ul>
+  </div>
+  <div class="row">
+    <button class="btn" id="againBtn" style="flex:1">한 판 더!</button>
+    <button class="btn ghost" id="homeBtn" style="flex:1">처음으로</button>
+  </div>
+</section>
+
+<script src="js/core.js"></script>
+<script src="js/content.js"></script>
+<script src="js/judge.js"></script>
+<script src="js/speech.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/game.js"></script>
+<script src="js/story.js"></script>
+<script src="js/book.js"></script>
+<script src="js/custom.js"></script>
+<script src="js/buttons.js"></script>
+<script src="js/pron.js"></script>
+<script src="js/account.js"></script>
+<script src="js/call.js"></script>
+<script src="js/gear.js"></script>
+<script src="js/home.js"></script>
+<script src="js/family.js"></script>
+<script src="js/tiki-data.js"></script>
+<script src="js/tiki.js"></script>
+<script src="js/board.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

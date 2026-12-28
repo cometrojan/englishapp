@@ -1,0 +1,21 @@
+# 서명 키와 비밀번호 메모가 들어 있는 옛 안드로이드 자료. 절대 공개 저장소에 올리지 않기
+*.zip
+*.p12
+*.jks
+*.keystore
+*.apk
+android-app/
+# 작업 문서와 도구 (웹앱 실행에 불필요)
+voki-knowhow.md
+voki-MainActivity.java
+tools/
+docs/
+CLAUDE.md
+GEMINI.md
+img/받은그림/
+# Gemini가 그림을 만드는 작업 폴더. 완성본만 img/ 에 넣는다
+preview/
+scripts/
+.DS_Store
+Thumbs.db
+*.tmp
