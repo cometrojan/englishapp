@@ -12,7 +12,7 @@ function applyArt(){
     b.insertAdjacentHTML("afterbegin",artImg(k,"tic"))}
 }
 fetch("data/art.json").then(r=>r.json()).then(j=>{ART=j.items||{};
-  let bots=0;for(const k in ART)if(k.startsWith("robot.")&&ROBOT_IMG[k.slice(6)]){ROBOT_IMG[k.slice(6)]=ART[k];bots++}
+  let bots=0;for(const k in ART)if(k.startsWith("robot.")&&ROBOT_IMG[k.slice(6)]){ROBOT_IMG[k.slice(6)]=ART[k];gearArt(ART[k]);bots++}
   if(bots&&!G&&!TK){mountRobots();renderHome()}
   const s=document.createElement("style");s.textContent=Object.entries(ART_CSS).filter(([k])=>ART[k]).map(([k,c])=>c.replace("@",JSON.stringify(new URL(ART[k],document.baseURI).href))).join("\n");document.head.appendChild(s);
   applyArt();renderTikiList()}).catch(e=>log("그림 목록 오류",{err:String(e.message||e)}));

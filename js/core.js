@@ -1,4 +1,4 @@
-const APP_VER="20.1"; // sw.js 의 CACHE 숫자와 같게 올려요
+const APP_VER="20.2"; // sw.js 의 CACHE 숫자와 같게 올려요
 const RES=p=>p; // 그림·영상 파일 위치
 /* ================= 기본 ================= */
 const $=s=>document.querySelector(s);

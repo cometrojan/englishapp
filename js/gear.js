@@ -77,6 +77,9 @@ const RB_ANCH={toki:{rh:[10,55],lh:[81,55],neck:[45,23],sh:[77,22],lf:[23,95],rf
  volt:{rh:[10,53],lh:[83,53],neck:[45,19],sh:[79,19],lf:[24,95],rf:[79,95]},
  wave:{rh:[10,47],lh:[82,47],neck:[43,19],sh:[82,18],lf:[18,95],rf:[77,95]},
  galaxy:{rh:[7,50],lh:[84,50],neck:[45,20],sh:[84,20],lf:[17,95],rf:[77,95]}};
+/* 새 그림의 폭이 옛 그림과 다르면 장비 자리도 그 그림에 맞춰요 (js/art.js 가 그림을 바꿀 때 불러요) */
+const RB_ART={"img/king-v2.webp":["king",698/960,{rh:[15.5,56],lh:[71,57],neck:[41,22],sh:[68.6,22],lf:[27.7,95],rf:[66.4,95]}]};
+function gearArt(f){const a=RB_ART[f];if(a){RB_ASP[a[0]]=a[1];RB_ANCH[a[0]]=a[2]}}
 function gearLayer(kind){gearState();const lv=level(S.total||0),u=++gearUid,eq=S.equip,back=[],front=[];
   const A=RB_ANCH[kind]||RB_ANCH.toki,asp=RB_ASP[kind]||RB_ASP.toki,X=h=>h/asp,F=RB_FIT[kind]||{},sc=F.sc||1; // 세로(H) 비율 크기를 가로(W) % 로
   const box=(x,y,wH,extra="")=>`left:${x}%;top:${y}%;width:${X(wH)}%;${extra}`;
