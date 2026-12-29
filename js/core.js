@@ -1,4 +1,4 @@
-const APP_VER="20.2"; // sw.js 의 CACHE 숫자와 같게 올려요
+const APP_VER="21.0"; // sw.js 의 CACHE 숫자와 같게 올려요
 const RES=p=>p; // 그림·영상 파일 위치
 /* ================= 기본 ================= */
 const $=s=>document.querySelector(s);
@@ -6,7 +6,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 // 아이별 프로필: 기록(popo_v1)과 교재 진도(popo_units)는 프로필마다 따로 저장해요. 첫 프로필(p1)은 예전 기록을 그대로 써요
 const PKEY="popo_profiles";
 const PROF=(()=>{try{const p=JSON.parse(localStorage.getItem(PKEY)||"null");if(p&&p.list&&p.list.length&&p.list.some(x=>x.id===p.cur))return p}catch(e){}return {list:[{id:"p1",name:""}],cur:"p1"}})();
-const PER=new Set(["popo_v1","popo_units","voki_daily","voki_board"]),pk=k=>PER.has(k)&&PROF.cur!=="p1"?k+"@"+PROF.cur:k;
+const PER=new Set(["popo_v1","popo_units","voki_daily","voki_board","voki_ink","voki_inkday"]),pk=k=>PER.has(k)&&PROF.cur!=="p1"?k+"@"+PROF.cur:k;
 const ls={get(k){try{return localStorage.getItem(pk(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(pk(k),v)}catch(e){}}};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const SKEY="popo_v1",LKEY="popo_log";
@@ -133,7 +133,7 @@ function logText(){
     if(e.words)f.push("단어: "+e.words);
     if(e.ms)f.push(e.ms+"ms");
     if(e.err)f.push("오류: "+e.err);
-    if(e.note)f.push(e.note);
+    if(e.note)f.push(e.note);if(e.ink)f.push("획: "+e.ink);
     return f.join(" | ");
   }).join("\n");
 }

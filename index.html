@@ -14,6 +14,7 @@ addEventListener("error",function(e){var s=e.target&&e.target.src;try{if(s&&/\/j
 <link rel="icon" href="img/icon-192.png">
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/tablet.css">
+<link rel="stylesheet" href="css/write.css">
 </head>
 <body data-screen="home">
 <div id="deco" aria-hidden="true"></div>
@@ -40,6 +41,7 @@ addEventListener("error",function(e){var s=e.target&&e.target.src;try{if(s&&/\/j
     <div class="coinbar mute" style="font-size:16px;margin-top:10px"><span>매일 50코인 모으면 보물상자</span><span id="hToday">Today 0 / 50 🎁</span></div>
   </div>
   <button class="btn bigbtn" id="tikiBtn">🏓 티키타카<small>보키랑 주고받는 대화 · 4분</small></button>
+  <button class="btn bigbtn" id="writeBtn">✏️ 쓰기<small>S펜으로 단어와 문장</small></button>
   <button class="btn bigbtn" id="startBtn">⚔️ 악당 물리치기 <small style="font-size:.65em">· 3분</small></button>
   <button class="btn bigbtn" id="opBtn" style="background:#ef476f;color:#fff">🚨 출동 미션</button>
   <button class="btn bigbtn" id="pronBtn" style="background:#1f2a44;color:#fff">👄 발음 연습하기 <small style="font-size:.65em">· F V TH</small></button>
@@ -191,6 +193,7 @@ addEventListener("error",function(e){var s=e.target&&e.target.src;try{if(s&&/\/j
     <input type="number" id="sWait" min="0" max="5" step="0.5" placeholder="0.5">
     <label for="sListen">말할 시간: 문장이 안 끝났을 때 최대 몇 초까지 기다릴까요 (3~20초)</label>
     <input type="number" id="sListen" min="3" max="20" step="1" placeholder="8">
+    <label class="ptest"><input type="checkbox" id="penOnly"> ✏️ 쓰기는 S펜으로만 (손가락과 손바닥은 무시해요)</label>
     <label for="sKey">Azure 음성 키 (따라 말하기 발음 평가용)</label>
     <input type="password" id="sKey" autocomplete="off" placeholder="비워 두면 크롬 기본 인식으로 대신 채점해요">
     <label for="sRegion">Azure 지역(region)</label>
@@ -298,6 +301,24 @@ addEventListener("error",function(e){var s=e.target&&e.target.src;try{if(s&&/\/j
     <div id="tkEnd" hidden></div>
   </div>
 </section>
+<!-- ===== ✏️ 쓰기 ===== -->
+<div id="writeList"></div>
+<section class="screen" id="write" hidden>
+  <div class="wtop"><span class="pill" id="wrTitle"></span><div class="wdots" id="wrDots"></div><span class="pill">🪙 <b id="wrCoins">0</b></span><button class="btn ghost small" id="wrBack" aria-label="그만하기">✕</button></div>
+  <div class="whead">
+    <div class="robotslot" id="wrRobot"></div>
+    <div class="wpic" id="wrPic" aria-hidden="true"></div>
+    <div class="wmean"><span class="tag" id="wrMode"></span><b id="wrKo"></b><span class="tkstate" id="wrState" role="status"></span></div>
+    <div class="wview" id="wrModel"></div>
+  </div>
+  <div class="wtools">
+    <button class="btn blue small" id="wrHear">🔊 듣기</button><button class="btn ghost small" id="wrOrder">✍️ 쓰는 순서</button><button class="btn ghost small" id="wrPeek">💡 잠깐 보기</button>
+    <span class="wsp"></span>
+    <button class="btn ghost small" id="wrUndo">↶ 되돌리기</button><button class="btn ghost small" id="wrErase">지우개</button><button class="btn ghost small" id="wrClear">모두 지우기</button><button class="btn small wdone" id="wrDone">다 썼어요 ✔</button>
+  </div>
+  <div class="wpad" id="wrPad"></div>
+  <div id="wrEnd" hidden></div>
+</section>
 <section class="screen" id="hub" hidden>
   <div class="top"><span class="pill" id="hubT"></span><button class="btn ghost small" id="hubBack" aria-label="닫기">✕</button></div>
   <div id="hubBody"></div>
@@ -392,6 +413,10 @@ addEventListener("error",function(e){var s=e.target&&e.target.src;try{if(s&&/\/j
 <script src="js/family.js"></script>
 <script src="js/tiki-data.js"></script>
 <script src="js/tiki.js"></script>
+<script src="js/letters.js"></script>
+<script src="js/pen.js"></script>
+<script src="js/write-data.js"></script>
+<script src="js/write.js"></script>
 <script src="js/board.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/art.js"></script>

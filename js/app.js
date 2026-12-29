@@ -1,7 +1,7 @@
 /* ================= 웹앱 껍데기: 뒤로 가기 · 화면 켜 두기 · 오프라인 · 새 버전 ================= */
 /* 말하는 화면에서는 태블릿 화면이 꺼지지 않게 해요 */
 let wakeLock=null;
-const AWAKE=["play","tiki","call","story","pronp"];
+const AWAKE=["play","tiki","write","call","story","pronp"];
 async function keepAwake(){
   const on=AWAKE.includes(document.body.dataset.screen)&&!document.hidden;
   try{
@@ -29,4 +29,4 @@ if("serviceWorker" in navigator&&isSecureContext){let begun=false;const begin=()
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had)return;pendingReload=true;if(document.body.dataset.screen==="home"&&$("#pinBox").hidden)location.reload()});
 };
 addEventListener("load",begin);setTimeout(begin,3000)} // 그림 하나가 늦어도 오프라인 저장은 시작해요
-renderBoard();renderTikiList();try{sessionStorage.removeItem("vokiRetry")}catch(e){} // 끝까지 잘 열렸어요
+renderBoard();renderTikiList();renderWriteHub();try{sessionStorage.removeItem("vokiRetry")}catch(e){} // 끝까지 잘 열렸어요

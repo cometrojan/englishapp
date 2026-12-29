@@ -59,7 +59,7 @@ setInterval(()=>{if(RM)return;robots(r=>{if(r._busy||!r.offsetParent||r.classLis
   const b=r; // 로봇과 장비가 함께 움직이도록 통째로 움직여요
   const k=Math.random()<.5?[{transform:"none"},{transform:"translateY(-16px) rotate(-3deg)",offset:.35},{transform:"translateY(0) scale(1.03,.97)",offset:.7},{transform:"none"}]:[{transform:"none"},{transform:"rotate(-4deg)"},{transform:"rotate(4deg)"},{transform:"none"}];
   b.animate(k,{duration:700,easing:"ease-in-out"})})},4500);
-function show(id){if(id==="home"&&pendingReload){location.reload();return}["home","play","result","story","book","call","shop","pronp","hub","tiki"].forEach(s=>$("#"+s).hidden=s!==id);document.body.dataset.screen=id;window.scrollTo(0,0)}
+function show(id){if(id==="home"&&pendingReload){location.reload();return}["home","play","result","story","book","call","shop","pronp","hub","tiki","write"].forEach(s=>$("#"+s).hidden=s!==id);document.body.dataset.screen=id;window.scrollTo(0,0)}
 function charCard(c,{sel,lock}={}){
   const d=document.createElement("button");d.className="char"+(sel?" sel":"")+(lock?" lock":"");d.dataset.c=c.id;
   d.style.cssText=`--c1:${c.c[0]};--c1d:${c.c[1]};--c2:${c.c[2]};--c2d:${c.c[3]}`;

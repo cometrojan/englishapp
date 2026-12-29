@@ -1,5 +1,5 @@
 /* ================= 홈 배치 =================
-   홈에는 핵심만 둬요: 로봇 · 코인 · 연속 학습 · 도장판 · 오늘의 수업 · 티키타카 · 놀이 타일.
+   홈에는 핵심만 둬요: 로봇 · 코인 · 연속 학습 · 도장판 · 오늘의 수업 · 티키타카 · 쓰기 · 놀이 타일.
    나머지는 묶음 화면(#hub)으로 들어가요. 가로 태블릿에서는 왼쪽 로봇, 오른쪽 메뉴로 나뉘어요. */
 (function(){
 const $i=id=>document.getElementById(id),home=$i("home");
@@ -11,6 +11,7 @@ const HUBS=[ // [이름, 그림, 제목, 들어갈 것, 홈에 타일로 보이�
  ["record","🏅","도장·메달",[card("hCal"),card("hStickers")],true],
  ["more","📚","더 배우기",["roadCard","phraseCard","scenarioCard"],true],
  ["tiki","🏓","티키타카",["tikiHow","tikiList"]],
+ ["write","✏️","쓰기",["writeList"]],
  ["talk","💬","대화 놀이",["scenes"]],
  ["op","🚨","출동 미션",["ops"]],
  ["review","🔁","복습하기",["reviewCard"]],
@@ -35,7 +36,7 @@ HUBS.filter(h=>h[4]).forEach(([k,ic,t])=>{const b=el("button","hubtile");b.inner
 const board=el("div","stampboard");
 const left=el("div","hleft",home.querySelector(".hero"),$i("homeBots"));
 const right=el("div","hright",$i("profBar"),$i("warn"),$i("reminderBar"),$i("chargeCele"),$i("praiseChild"),
-  el("div","hrow",card("hCoins"),$i("streakBar")),board,el("div","hrow big2",$i("lessonBtn"),$i("tikiBtn")),grid,hubs,
+  el("div","hrow",card("hCoins"),$i("streakBar")),board,el("div","hrow big2",$i("lessonBtn"),$i("tikiBtn"),$i("writeBtn")),grid,hubs,
   el("div","hfoot",$i("diag"),$i("gear")));
 home.append(left,right);
 })();

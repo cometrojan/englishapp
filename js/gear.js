@@ -142,6 +142,7 @@ $("#homeRobot").addEventListener("click",()=>{const r=$("#homeRobot .robot");if(
 // 뒤로 가기: 앱을 끄지 않고 메인 화면으로 돌아가요 (홈에서 누를 때만 앱이 꺼져요)
 window.__popoBack=()=>{try{
   if(!$("#tiki").hidden){tikiClose();return true}
+  if(!$("#write").hidden){writeClose();return true}
   if(!$("#call").hidden){endCall(false);renderHome();show("home");return true}
   if(!$("#hub").hidden){$("#hubBack").click();return true}
   if(pronClose(false))return true;

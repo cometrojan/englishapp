@@ -1,0 +1,47 @@
+/* ✏️ 쓰기 화면. 쓰는 손바닥이 닿지 않게 단추는 종이 위쪽에, 종이는 맨 아래에 넓게 둔다 */
+#writeBtn{background:#12a06a;color:#fff;box-shadow:0 4px 0 #0b7a4f}
+.hrow.big2{grid-template-columns:repeat(3,1fr)}
+#home .big2 .bigbtn{font-size:27px;padding-left:8px;padding-right:8px}
+#home .big2 .bigbtn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#writeList .wtoday{width:100%;min-height:92px;font-size:28px;line-height:1.2;background:#12a06a;color:#fff;box-shadow:0 4px 0 #0b7a4f}
+#writeList .wtoday small{display:block;font:400 18px "Gowun Dodum",sans-serif;margin-top:4px}
+.wtip{margin:8px 4px 0;font-size:16px}body.dark .wtip{color:#cfd8ff}
+#write{height:100dvh;max-width:none;display:grid;grid-template-rows:auto auto auto minmax(0,1fr);gap:10px;padding-bottom:max(12px,env(safe-area-inset-bottom))}
+#write[hidden]{display:none!important}
+.wtop{display:flex;align-items:center;gap:12px}
+.wdots{flex:1;display:flex;gap:8px;justify-content:center}
+.wdots i{width:34px;height:34px;border-radius:50%;background:#fff;color:#6b7a8c;font:400 17px/34px "Jua",sans-serif;text-align:center}
+.wdots i.now{background:var(--blue);color:#fff}.wdots i.ok{background:#1d7f4f;color:#fff}
+.whead{display:flex;align-items:center;gap:16px;background:#fff;border-radius:24px;padding:8px 18px;min-height:112px}
+.whead .robot{width:84px;height:100px}
+.wpic{font-size:58px;line-height:1}
+.wmean{display:grid;gap:2px;flex:1 1 40%}
+.wmean .tag{justify-self:start;font:400 16px "Jua",sans-serif;border-radius:99px;padding:3px 14px;background:#e6eeff;color:#1d4fbf;margin:0}
+.wmean .tag[data-m=recall]{background:#fff0c7;color:#6b4a00}
+.wmean b{font:400 29px/1.2 "Jua",sans-serif}
+.wmean .tkstate{font-size:20px}.wmean .tkstate.now{color:#1d4fbf}
+.wview{flex:1 1 45%;height:92px;display:grid;place-items:center;color:#1d4fbf}
+.wmodel{width:100%;height:100%}
+.wchips{display:flex;gap:3px;justify-content:center;flex-wrap:wrap}
+.wchips i{font:400 34px/1.2 "Jua",sans-serif;min-width:20px;text-align:center;color:var(--ink)}
+.wchips i.no{color:#a35c00;background:#fff0c7;border-radius:8px;min-width:28px}.wchips i.sp{min-width:12px}
+.wtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.wtools .btn{min-height:50px;font-size:18px;padding:0 16px}.wsp{flex:1}
+#wrErase.on{background:#1f2a44;color:#fff}
+.wdone{background:#12a06a;color:#fff;box-shadow:0 4px 0 #0b7a4f}
+.wpad{position:relative;background:#fffdf6;border-radius:24px;overflow:hidden;touch-action:none;box-shadow:inset 0 0 0 2px #e4ddc6;cursor:crosshair}
+.wpad.er{cursor:cell;box-shadow:inset 0 0 0 4px #1f2a44}
+.wpad canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wrEnd{grid-row:2/-1;overflow:auto;text-align:center;background:#fff;border-radius:26px;padding:18px;align-self:stretch}
+#write.over .whead,#write.over .wtools,#write.over .wpad{display:none}
+#wrEnd .big{color:var(--ink);margin:4px 0}#wrEnd .row{justify-content:center;margin-top:18px}
+.wgal{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px;text-align:center}
+.wgal>*{border:0;background:#f4f8ff;border-radius:18px;padding:12px;font:inherit;color:#1c2b4a;display:grid;gap:6px;cursor:pointer}
+.wgal div{cursor:default}
+.wmine{width:100%;height:76px}
+#repBody .wgal{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin:6px 0 12px}#repBody .wmine{height:48px}#repBody .wgal>*{padding:8px}
+@media (orientation:portrait){.whead{flex-wrap:wrap}.wview{flex:1 1 100%}.wtools .btn{font-size:16px;padding:0 12px}#home .big2 .bigbtn{font-size:23px}}
+@media (max-height:720px) and (orientation:landscape){
+#write{gap:8px}.whead{min-height:88px;padding:4px 16px}.whead .robot{width:66px;height:78px}.wpic{font-size:46px}.wmean b{font-size:25px}.wmean .tkstate{font-size:18px}.wview{height:76px}.wtools .btn{min-height:46px}.wdots i{width:28px;height:28px;line-height:28px}
+#home .big2 .bigbtn{font-size:24px}}
+@media (max-height:600px) and (orientation:landscape){.whead{min-height:70px}.whead .robotslot{display:none}.wview{height:62px}.wmean b{font-size:21px}.wmean .tkstate{font-size:16px}.wtools .btn{min-height:42px;font-size:16px}#home .big2 .bigbtn{font-size:21px}#home .big2 .bigbtn small{font-size:12.5px;letter-spacing:-.3px}}

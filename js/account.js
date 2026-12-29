@@ -87,7 +87,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-sw],[data-
     row.innerHTML=`<input type="text" class="acin" value="${esc(p.name||"")}" placeholder="이름"><button class="btn blue small" data-ok="1">저장</button>`;
     row.querySelector("[data-ok]").onclick=()=>{p.name=row.querySelector(".acin").value.trim();p.at=Date.now();profSave();if(p.id===PROF.cur&&!realName(S.set.name)&&/^[A-Za-z][A-Za-z .'-]*$/.test(p.name)){S.set.name=p.name;save()}renderAccounts();renderHome();syncSoon(1000)}}
   else if(b.dataset.del){if(acDel!==b.dataset.del){acDel=b.dataset.del;renderAccounts();return}
-    const id=acDel;acDel=null;PROF.list=PROF.list.filter(p=>p.id!==id);profSave();try{localStorage.removeItem("popo_v1@"+id);localStorage.removeItem("popo_units@"+id);localStorage.removeItem("popo_base@"+id)}catch(e){}renderAccounts()}});
+    const id=acDel;acDel=null;PROF.list=PROF.list.filter(p=>p.id!==id);profSave();try{localStorage.removeItem("popo_v1@"+id);localStorage.removeItem("popo_units@"+id);localStorage.removeItem("popo_base@"+id);["voki_daily","voki_board","voki_ink","voki_inkday"].forEach(k=>localStorage.removeItem(k+"@"+id))}catch(e){}renderAccounts()}});
 $("#acAdd").onclick=()=>{profAdd($("#acName").value);$("#acName").value=""};
 $("#acSyncBtn").onclick=()=>{const r=$("#acRepo").value.trim();try{r?localStorage.setItem(SYNC_RK,r):localStorage.removeItem(SYNC_RK)}catch(e){}
   const t=$("#acTok").value.trim();if(t&&!t.startsWith("●"))try{localStorage.setItem(TKEY,t)}catch(e){}syncNow(false)};
