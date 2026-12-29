@@ -22,10 +22,11 @@ document.addEventListener("pointerdown",armBack,true);
 addEventListener("popstate",()=>{if(window.__popoBack())armBack();else history.back()});
 
 /* 오프라인 실행과 새 버전 받기 */
-if("serviceWorker" in navigator&&isSecureContext)addEventListener("load",()=>{
+if("serviceWorker" in navigator&&isSecureContext){let begun=false;const begin=()=>{if(begun)return;begun=true;
   const had=!!navigator.serviceWorker.controller; // 처음 설치할 때는 새로 고치지 않아요
   navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{
     document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(e=>log("오프라인 준비 실패",{err:String(e.message||e)}));
   navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!had)return;pendingReload=true;if(document.body.dataset.screen==="home"&&$("#pinBox").hidden)location.reload()});
-});
+};
+addEventListener("load",begin);setTimeout(begin,3000)} // 그림 하나가 늦어도 오프라인 저장은 시작해요
 renderBoard();renderTikiList();try{sessionStorage.removeItem("vokiRetry")}catch(e){} // 끝까지 잘 열렸어요
