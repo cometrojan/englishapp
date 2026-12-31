@@ -139,6 +139,7 @@ const twins=ch=>{const l=ch.toLowerCase(),u=ch.toUpperCase();return l===u?[ch]:[
 const MISS=.3,EXTRA=.24;
 /* 빨리 쓰면 점이 듬성듬성 와요. 꺾인 곳을 잃지 않게 사이를 채워요 */
 function dense(s){const o=[s[0]];for(let i=1;i<s.length;i++){const a=s[i-1],b=s[i],n=Math.ceil(dist(a,b)/6);for(let k=1;k<n;k++)o.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);o.push(b)}return o}
+const TW={gap:5,me:.6,other:.5}; // 간격을 줄이면 더 잡지만, 한 글자의 획을 벌려 쓴 아이를 틀렸다고 하게 돼요 (tools/write/tune.js)
 function read(strokes,text,{rowOf=()=>0,easy=false}={}){
   const st=strokes.map(dense).map((s,i)=>({s,i,b:box([s]),r:rowOf(s)})).sort((a,b)=>a.r-b.r||a.b.cx-b.b.cx),S=st.length;
   const chars=[];[...text].forEach((ch,i)=>{if(ch!==" ")chars.push({ch,i,sp:text[i-1]===" "})});const C=chars.length;
@@ -163,11 +164,17 @@ function read(strokes,text,{rowOf=()=>0,easy=false}={}){
         if(hole>45)break;const g=hole>14?(hole-14)*.004:0;
         put(s+k,j+1,d+Math.min(.42,fit(s,k,chars[j].ch))+g,["hit",s,j,k]);
         if(j+1<C&&!chars[j+1].sp&&k<=3&&st.slice(s,s+k).some(x=>x.b.w>cl(s,k).b.w*.72)){const c=joined(s,k,j);if(c<.12)put(s+k,j+2,d+c*1.6+.04,["two",s,j,k])}}}}
+  // 한 글자로 묶었지만 사실은 나란히 쓴 두 글자: 한쪽만으로 이미 그 글자이고 나머지도 또렷한 글자예요
+  const twoIn=(s,n,ch)=>{if(!NET)return null;for(let i=1;i<n;i++){const L=cl(s,i),R=cl(s+i,n-i);if(R.b.x0-L.b.x1<TW.gap)continue;
+      for(const [me,mk,o,ok,ma,oa] of [[L,i,R,n-i,s,s+i],[R,n-i,L,i,s+i,s]]){if(prob(me,ch)<TW.me||shape(me,mk,ch)>.2||Math.max(o.b.h,o.b.w)<me.b.h*.5)continue;
+        let m=0;for(const k in o.z)if(k&&k!=="?"&&/[A-Za-z]/.test(k))m=Math.max(m,o.z[k]);if(m>=TW.other)return [ma,mk,oa,ok]}}return null};
   // 되짚어 가며 글자마다 결과를 매겨요: ok 맞음, no 다른 글자, miss 안 씀
   const res=chars.map(c=>({ch:c.ch,i:c.i,v:"miss",st:[],p:0})),extra=[];let s=S,j=C;
   while(s>0||j>0){const [k,ps,pj,n]=P[s*W+j],ids=st.slice(ps,ps+n).map(x=>x.i);
     if(k==="extra"){if(!dotty(st[ps]))extra.push(st[ps].i)}
-    else if(k==="hit"){const r=res[pj],ch=chars[pj].ch,v=cl(ps,n);r.st=ids;r.b=v.b;r.row=st[ps].r;r.v="ok";
+    else if(k==="hit"){const r=res[pj],ch=chars[pj].ch,cut=n>1&&!PUNCT.includes(ch)?twoIn(ps,n,ch):null;
+      if(cut){const [a,b,c,d]=cut,w=cl(a,b);r.st=st.slice(a,a+b).map(x=>x.i);r.b=w.b;r.row=st[ps].r;r.v="ok";judge(r,w,b,ch,prob,shape,easy);for(let q=c;q<c+d;q++)extra.push(st[q].i);s=ps;j=pj;continue}
+      const v=cl(ps,n);r.st=ids;r.b=v.b;r.row=st[ps].r;r.v="ok";
       if(!PUNCT.includes(ch))judge(r,v,n,ch,prob,shape,easy)}
     else if(k==="two")for(const q of [pj,pj+1]){const r=res[q];r.v="ok";r.st=ids;r.b=cl(ps,n).b;r.row=st[ps].r;r.p=.5;r.tied=true}
     s=ps;j=pj}
@@ -196,6 +203,6 @@ function tips(res,text){
   let tight=0,sp=0;for(let k=1;k<res.length;k++)if(text[res[k].i-1]===" "&&res[k].b&&res[k-1].b&&res[k].row===res[k-1].row){sp++;if(res[k].b.x0-res[k-1].b.x1<xh*.28)tight++}
   if(sp&&tight/sp>.49)return "space";
   const e=res[res.length-1];if(".?!".includes(e.ch)&&e.v==="miss")return e.ch;return ""}
-root.Letters={FORMS,WIDTH,GAP,SPACE,PUNCT,LETTERS,layout,canWrite,box,length,resample,cloud,cost,rank,read,learnSet,diff,feature,think,load,DIM,get ready(){return !!NET}};
+root.Letters={FORMS,WIDTH,GAP,SPACE,PUNCT,LETTERS,layout,canWrite,box,length,resample,cloud,cost,rank,read,TW,learnSet,diff,feature,think,load,DIM,get ready(){return !!NET}};
 if(typeof module!=="undefined")module.exports=root.Letters;
 })(typeof window!=="undefined"?window:globalThis);
